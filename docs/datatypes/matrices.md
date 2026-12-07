@@ -494,6 +494,26 @@ const cum = a.map(function (value, index, matrix) {
 console.log(cum.toString())  // [[0, 1], [3, 6], [10, 15]]
 ```
 
+Matrices are also iterable using a JavaScript `for...of` loop, which yields
+objects containing the properties `value` and `index`. Unlike `forEach`,
+a `for...of` loop allows you to stop the iteration early using `break`.
+
+```js
+// The iteration below will output the following in the console:
+//    value: 0 index: [0, 0]
+//    value: 1 index: [0, 1]
+//    value: 2 index: [1, 0]
+for (const { value, index } of a) {
+  if (value === 3) {
+    break
+  }
+  console.log('value:', value, 'index:', index)
+}
+```
+
+Note that for sparse matrices, the iterator only visits stored entries
+and traverses them column by column rather than row by row.
+
 ### Iterating over multiple Matrices or Arrays
 
 You can iterate over multiple matrices or arrays by using the `map` function. Mapping allows to perform element-wise operations on matrices by automatically adjusting their sizes to match each other.
